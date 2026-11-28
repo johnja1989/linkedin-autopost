@@ -1,0 +1,22 @@
+Pasas tu modelo local de q8 a q4 para ahorrar memoria. El acierto global casi no se mueve. Cambio aprobado.
+
+Yo lo hice así con un clasificador de tickets. No miré qué tickets cambiaban de respuesta, y entre ellos había alguno de seguridad.
+
+Así que el agente #262 en Python mide qué pierde tu modelo al cuantizarlo:
+→ lee casos.jsonl: texto, etiqueta esperada y si es crítico
+→ Ollama responde cada caso con q8_0 y q4_K_M del mismo modelo, temperatura 0, semilla fija y esquema JSON cerrado
+→ Python calcula el acierto de cada una y los casos que cambian de respuesta
+→ una regla pone rojo si q4 pierde más de 2 puntos o falla un crítico que q8 acertaba; ámbar si cambia más del 5 % de respuestas; gris con menos de 200 casos o más del 1 % de JSON inválido
+→ guarda los cambios en cambios.csv para mirarlos a mano
+
+Lo que NO hace: cambiar el modelo de producción ni usar un LLM juez.
+
+Mi decisión de ingeniero: el veredicto sale de comparar etiquetas en código. Los casos no salen de tu equipo. Y verde solo significa sin pérdida en tus casos, no que q4 sea igual.
+
+Te soy sincero: promptfoo compara varios modelos sobre tus casos y lm-evaluation-harness mide benchmarks estándar. Si usas uno, mira primero ese. Yo lo programé para entender cómo funciona por dentro. Y creo que el ámbar es lo más útil: dos versiones pueden acertar lo mismo y fallar en casos distintos.
+
+Ah, y usa el mismo prompt y el mismo num_ctx en las dos. Si no, no mides solo la cuantización.
+
+¿Has medido alguna vez qué pierde tu modelo al cuantizarlo, o lo das por hecho? 👇
+
+#AgentesDeIA #Ollama #EvaluacionLLM #ModelosLocales #Python #MLOps
