@@ -1,0 +1,22 @@
+Una integración lleva dos años sin un error. Y se para un domingo porque caducó un secreto que nadie recordaba haber creado.
+
+Me pasó con una integración que leía facturas de un buzón por Graph. Un lunes no entró nada. El secreto había caducado y quien lo creó ya no estaba.
+
+Así que el agente #261 en Python vigila los secretos y certificados de las apps de Entra ID:
+→ MSAL pide un token con un permiso de solo lectura (Application.Read.All)
+→ Graph lista las apps con passwordCredentials y keyCredentials
+→ Python calcula los días que le quedan a cada uno
+→ una regla pone rojo si alguno caduca en 14 días o menos y no hay otro que dure más de 45; ámbar si caduca en 45 días o menos sin llegar a rojo; gris sin fecha
+→ Ollama en local recibe solo app, color y días, y redacta la nota al responsable
+
+Lo que NO hace: crear, rotar ni borrar credenciales.
+
+Mi decisión de ingeniero: Graph no devuelve el valor del secreto, solo fechas y una pista de tres caracteres, y el modelo no ve ni eso. El color, una regla. Y uno a punto de caducar con relevo es ámbar: falta comprobar que la integración ya usa el nuevo.
+
+Te soy sincero: Microsoft publica scripts de PowerShell que exportan las apps con credenciales a punto de caducar. Si usas uno, mira primero ese. Yo lo programé para entender cómo funciona por dentro. Y creo que el relevo es lo más útil: delata las rotaciones a medias.
+
+Ah, y dale al agente un certificado, no un secreto. Si no, el vigía también caduca.
+
+¿Sabes cuándo caduca el secreto más antiguo de tu tenant? 👇
+
+#AgentesDeIA #MicrosoftEntraID #MicrosoftGraph #Python #Integraciones #Ollama
