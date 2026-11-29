@@ -1,0 +1,22 @@
+Llega una Facturae de un proveedor, firmada. El ERP la importa y la da por buena. Nadie mira quién la firmó.
+
+Me pasó en una integración de facturación electrónica: los .xsig se contabilizaban porque "venían firmados". Y punto.
+
+Así que el agente #267 en Python con signxml revisa la firma de las Facturae recibidas antes de contabilizarlas:
+→ XAdESVerifier comprueba en local que el XML no cambió tras firmarse.
+→ La cadena del certificado se valida contra las raíces que cargas tú (por ejemplo, la de la FNMT).
+→ cryptography saca el NIF del certificado y se compara con el del emisor (SellerParty).
+→ Una regla: rojo si la factura cambió o el NIF no cuadra, ámbar si el certificado no valida hoy (caducado o de otra CA), gris si no hay firma.
+→ Ollama solo ve proveedor, color y motivo, y redacta la nota.
+
+Lo que NO hace: consultar revocación (OCSP), mirar sellos de tiempo, aprobar pagos ni tocar el ERP.
+
+Mi decisión de ingeniero: el veredicto lo dan la criptografía y una regla, no el modelo. Verde solo significa firma íntegra y NIF que cuadra, no que la factura sea correcta. Y la IA no ve importes ni el XML.
+
+Te soy sincero: el validador de firmaelectronica.gob.es (VALIDe) y muchos ERPs ya revisan la firma. Si usas uno, mira primero si compara el NIF del certificado con el del emisor. Yo lo programé para entender cómo funciona por dentro. Creo que "está firmada" y "la firmó quien dice" son dos preguntas distintas.
+
+Ah, y signxml no acepta SHA-1 por defecto. Si salta con facturas antiguas, revísalas a mano antes de relajarlo.
+
+¿Tu ERP te dice quién firmó la factura o solo que está firmada? 👇
+
+#AgentesDeIA #FacturaElectronica #Facturae #Python #FirmaElectronica
