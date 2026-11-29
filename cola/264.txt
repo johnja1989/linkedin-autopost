@@ -1,0 +1,23 @@
+Una alerta sin "for" salta en la primera evaluación en que se cumple. Un pico de un minuto a las 3 de la mañana y suena el teléfono.
+
+Me pasó con una alerta de CPU en un servidor de integraciones. Sonaba cada noche con el lote de facturas, la silenciamos "un rato" y así se quedó. Cuando se saturó de verdad, nadie la miró.
+
+Así que el agente #264 en Python revisa tus reglas de alerta de Prometheus antes de desplegarlas:
+→ promtool check rules --lint=all --lint-fatal valida cada archivo del PR
+→ PyYAML lee de cada alerta el for, las labels y las annotations
+→ rojo si promtool da error o una alerta critical no tiene runbook_url
+→ ámbar si falta severity, si no hay for o si hay reglas duplicadas
+→ gris si solo hay recording rules; verde significa bien formada, no que salte cuando debe
+→ Ollama en local solo ve alerta, color y motivo, y redacta el comentario del PR
+
+Lo que NO hace: editar reglas, recargar Prometheus ni silenciar nada.
+
+Mi decisión de ingeniero: corre en el CI, sin acceso a producción. El color lo pone la regla, no el modelo. Y la IA no ve el PromQL: no quiero que me proponga umbrales.
+
+Te soy sincero: pint, de Cloudflare, ya hace esto y bastante más. Si lo usas, mira primero qué comprobaciones tienes activas. Yo lo programé para entender cómo funciona por dentro. Me quedo con una idea: una alerta sin runbook es ruido con buena intención.
+
+Ah, y para saber si una alerta salta cuando debe, usa promtool test rules con series de ejemplo.
+
+¿Cuántas alertas tienes silenciadas "un rato" desde hace meses? 👇
+
+#AgentesDeIA #Prometheus #DevOps #Observabilidad #SRE #Python
