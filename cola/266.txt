@@ -1,0 +1,22 @@
+Le preguntas a la IA qué dice la política de viajes sobre el hotel y te contesta muy segura: "página 14". Abres el PDF. Tiene 9 páginas.
+
+Me pasó preparando una reunión. La respuesta era razonable, pero la cita no existía.
+
+Así que el agente #266 es un servidor MCP en Python con FastMCP que deja a la IA leer tus PDFs por páginas:
+→ Dos herramientas de solo lectura: buscar (en qué páginas sale un texto) y leer_paginas.
+→ Cada trozo llega marcado con [p. N]. Ese número lo pone pypdf, no el modelo.
+→ Solo .pdf dentro de una carpeta que eliges tú, nada de ../
+→ Máximo 10 páginas por llamada. Un PDF cifrado no se abre.
+→ Una página sin texto devuelve "SIN TEXTO (¿escaneada?)" en vez de un vacío que la IA rellena.
+
+Lo que NO hace: escribir, mover ni borrar archivos, ni hacer OCR.
+
+Mi decisión de ingeniero: el número de página sale del código, así que una cita a la 14 de un PDF de 9 se pilla al momento. El tope de 10 páginas obliga a buscar primero y leer solo eso. Y la carpeta la decides tú, no el modelo.
+
+Te soy sincero: ya hay servidores MCP de PDF (pdf-mcp, pdf-reader-mcp…) y muchos clientes leen un PDF adjunto sin más. Si usas uno, mira primero si te devuelve la página. Yo lo programé para entender cómo funciona por dentro. Creo que una cita sin página es una opinión con buena letra.
+
+Ah, y la página 3 del archivo puede ser la "1" impresa. Si te importa, pypdf tiene page_labels.
+
+¿Te has encontrado alguna vez una cita de la IA que no existía? 👇
+
+#AgentesDeIA #MCP #Python #FastMCP #InteligenciaArtificial
