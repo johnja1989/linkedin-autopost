@@ -1,0 +1,22 @@
+Tu cliente compró una bolsa de 40 horas de soporte. Tu equipo lleva 46. Nadie se lo ha dicho, y la factura del mes ya salió.
+
+Me pasó con un cliente de integraciones: horas bien apuntadas, pero nadie sumaba contra la bolsa. Lo vimos al cerrar el trimestre. Conversación incómoda.
+
+Así que el agente #263 en LangGraph vigila las bolsas de horas de tus clientes:
+→ lee en solo lectura el export de partes y contratos.csv (horas, inicio y fin)
+→ pandas suma lo consumido dentro de cada contrato y el ritmo de los últimos 28 días
+→ una regla pone rojo si se pasó de las horas, ámbar desde el 80 % o si al ritmo actual se agota antes del fin, gris con partes sin contrato o menos de 14 días de datos
+→ Ollama en local redacta una nota para el responsable de cada roja y ámbar
+→ interrupt() pausa el grafo: tú apruebas cada nota y solo entonces se guarda como borrador
+
+Lo que NO hace: enviar correos, facturar ni tocar los partes.
+
+Mi decisión de ingeniero: el color lo pone una suma, no el modelo. Ollama solo ve cliente, color, porcentaje y fecha prevista, nunca la descripción de los partes. Y verde solo significa que al ritmo actual llega.
+
+Te soy sincero: Harvest avisa por correo al llegar a un porcentaje del presupuesto y Clockify tiene alertas de estimación por proyecto. Si usas uno, mira primero eso. Yo lo programé para entender cómo funciona por dentro. Y creo que lo valioso es el ámbar por ritmo: al 60 % todo parece tranquilo.
+
+Ah, y usa un checkpointer persistente como SqliteSaver: con InMemorySaver, si el proceso se reinicia, pierdes la pausa.
+
+¿Te enteras de que una bolsa de horas se acabó por un aviso o por el cliente? 👇
+
+#AgentesDeIA #LangGraph #Ollama #Python #Automatizacion #Consultoria
