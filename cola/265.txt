@@ -1,0 +1,22 @@
+El proveedor te escribe: "publicamos la v2, el WSDL está en la URL de siempre". Ni changelog ni nada.
+
+Algo así me pasó con un servicio de facturación. Regeneré el cliente y a los tres días fallaban las altas: un campo opcional ahora era obligatorio. Lo encontré comparando dos XML a mano.
+
+Así que el agente #265 en Python con zeep compara el WSDL viejo con el nuevo:
+→ zeep carga los dos (el de tu repo y el del proveedor) y saca cada operación con sus campos, tipo y minOccurs.
+→ Rojo si desaparece una operación, un campo cambia de tipo, uno de entrada pasa a obligatorio o se quita uno de salida.
+→ Ámbar con un campo opcional nuevo o uno de entrada quitado. Gris si el WSDL no carga.
+→ Verde solo significa que el primer nivel coincide, no que el servicio se comporte igual.
+→ Ollama solo ve operación, campo, color y motivo, y redacta la pregunta al proveedor.
+
+Lo que NO hace: llamar a ninguna operación ni regenerar el cliente.
+
+Mi decisión de ingeniero: el color lo pone la comparación, no el modelo. La IA no lee el WSDL: no puede decidir que pasar de decimal a string "no es para tanto". Y el WSDL nuevo no entra en el repo hasta que lo aprueba una persona.
+
+Te soy sincero: Membrane SOA Model ya compara WSDLs y ReadyAPI tiene un asistente para refactorizar la definición. Si usas una, mira primero eso. Yo lo programé para entender cómo funciona por dentro. En SOAP, creo, lo que más duele no es el error, es el cambio silencioso.
+
+Ah, y versiona el WSDL junto al código. Sin el viejo no hay con qué comparar.
+
+¿Te ha roto alguna vez una integración un cambio que nadie avisó? 👇
+
+#AgentesDeIA #Python #SOAP #IntegracionDeSistemas #APIs
