@@ -1,0 +1,22 @@
+Preguntas a tu RAG por las vacaciones de soporte y devuelve un fragmento que dice "22 días hábiles". Correcto... pero de otra filial.
+
+Me pasó troceando manuales internos: muchos fragmentos no dicen de qué documento salen. "Este apartado", "el plazo anterior"... y el buscador se pierde.
+
+Así que el agente #268 en Python con Ollama y LanceDB prueba si dar contexto a cada fragmento mejora tu RAG:
+→ Ollama, en local, escribe 1-2 frases que sitúan cada fragmento en su documento y su sección.
+→ Una regla descarta ese contexto si trae un número que no está en el documento.
+→ LanceDB guarda dos índices de prueba con el mismo bge-m3: con contexto y sin él.
+→ Python mide hit@5 en los dos con tus preguntas aprobadas y guarda en cambios.csv qué preguntas ganan y pierden.
+→ Una regla: rojo si empeora, ámbar si mejora menos de 2 puntos, gris con menos de 100 preguntas, verde si mejora 2 o más.
+
+Lo que NO hace: tocar el índice de producción ni reescribir tus documentos.
+
+Mi decisión de ingeniero: el contexto solo sirve para buscar; la respuesta cita el fragmento original. Si el modelo inventa un dato, la regla lo tira. Y si se queda lo decide una medida, no una sensación.
+
+Te soy sincero: Anthropic publicó esta técnica en 2024 (Contextual Retrieval) y LlamaIndex ya trae DocumentContextExtractor. Si usas LlamaIndex, mira primero eso. Yo lo programé para entender cómo funciona por dentro. Creo que muchos fallos de un RAG empiezan en el troceado, no en el modelo.
+
+Ah, y guarda cada contexto con el hash de su fragmento: si no cambia, no lo generes otra vez.
+
+¿Tus fragmentos saben de qué documento vienen? 👇
+
+#AgentesDeIA #RAG #Python #Ollama #LanceDB
