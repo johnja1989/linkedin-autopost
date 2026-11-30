@@ -1,0 +1,22 @@
+Generar un servidor MCP desde el openapi.json de tu API cuesta una línea. El problema es que esa línea también convierte el DELETE en herramienta.
+
+La primera vez que lo probé, el modelo tenía a mano crear_pedido y borrar_pedido. Yo solo quería que mirara el estado de un pedido.
+
+Así que el agente #273 en FastMCP deja a la IA consultar tu API sin poder cambiar nada:
+→ FastMCP.from_openapi lee el openapi.json y crea una herramienta por operación.
+→ Una RouteMap deja pasar solo los GET de /pedidos. La última excluye todo lo demás.
+→ httpx2 llama con un token que en la API solo puede leer, con timeout de 10 s.
+→ forward_client_headers=False: no reenvía las cabeceras que llegan al servidor.
+→ Al arrancar compara las herramientas con aprobadas.txt. Si no coinciden, no arranca.
+
+Lo que NO hace: crear, modificar ni borrar nada. El modelo tampoco ve el token.
+
+Mi decisión de ingeniero: la barrera de verdad es el token de solo lectura; la RouteMap es la segunda. Y la lista aprobada existe porque un GET no siempre es inofensivo: un GET /pedidos/{id}/reenviar nuevo aparecería solo. Lo aprueba una persona, no el modelo.
+
+Te soy sincero: GitHub, Stripe y otras APIs ya tienen servidor MCP oficial. Si la tuya lo tiene, mira primero ese. La propia documentación de FastMCP avisa de que los LLM rinden mejor con herramientas diseñadas a mano. Yo lo programé para entender cómo funciona por dentro, y creo que sirve para empezar, no para quedarse.
+
+Ah, y en FastMCP reciente (yo usé la 4.2) el cliente es httpx2, no httpx.
+
+¿Le darías a un agente acceso a la API de tu ERP, aunque fuera solo de lectura? 👇
+
+#AgentesDeIA #MCP #Python #APIs #OpenAPI
