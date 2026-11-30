@@ -1,0 +1,22 @@
+Subrayaste cientos de frases en el Kindle este año. Y viven en un .txt que nunca abres.
+
+A mí me pasó con un libro de arquitectura de software: lo subrayé casi entero y a los tres meses no recordaba casi nada. Subrayar no es repasar.
+
+Así que el agente #270 en Python con genanki y Ollama convierte tus subrayados en tarjetas de Anki:
+→ Python lee una copia de My Clippings.txt del Kindle y salta los marcadores.
+→ Una regla quita repetidos: si un subrayado está dentro de otro del mismo libro, se queda el largo (el Kindle guarda uno nuevo al corregirlo).
+→ Ollama, en local, escribe solo la pregunta. La respuesta es tu subrayado literal y la pone el código.
+→ Otra regla descarta la pregunta si pasa de 140 caracteres o repite más del 60 % de la cita (se respondería sola) y la deja en revisar.csv.
+→ genanki crea subrayados.apkg con un GUID fijo por libro y posición: reimportar no duplica.
+
+Lo que NO hace: tocar el Kindle ni tu colección de Anki, ni subir tus libros a ninguna nube.
+
+Mi decisión de ingeniero: el modelo nunca escribe la respuesta. Si se equivoca, sale una pregunta mala y la regla la frena; la cita queda tal cual. Y todo en local: lo que subrayas dice mucho de ti.
+
+Te soy sincero: Readwise ya te repasa los subrayados del Kindle cada día, y hay complementos de Anki que los importan. Si usas uno, mira primero eso. Yo lo programé para entender cómo funciona por dentro. Creo que lo difícil no es el código, son las buenas preguntas, y ahí el modelo ayuda menos de lo que pensaba.
+
+Ah, y empieza con 10 tarjetas nuevas al día. Importar 300 de golpe es la forma más rápida de abandonar Anki.
+
+¿Qué haces tú con lo que subrayas? 👇
+
+#AgentesDeIA #Python #Anki #Ollama #Productividad
