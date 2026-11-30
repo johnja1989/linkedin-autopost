@@ -1,0 +1,22 @@
+Dos consultoras me llamaron la misma semana por "dos" ofertas de ingeniero de IA. Mismo sector, misma ciudad, mismos años. Era la misma oferta.
+
+Casi le digo que sí a la segunda. Y que un cliente reciba tu CV por dos vías no suele ayudar.
+
+Así que el agente #272 en Python con scikit-learn y Ollama revisa las ofertas que guardas antes de aplicar:
+→ Lee ofertas.csv (consultora, título y texto, los pegas tú) y tu registro de candidaturas.
+→ scikit-learn pasa cada texto a n-gramas de caracteres (TF-IDF) y mide el parecido de cada pareja.
+→ Una regla saca ciudad, años de experiencia y modalidad. Gris si falta alguno o el texto es muy corto.
+→ Rojo si se parecen (0,5 o más), esos datos coinciden y ya aplicaste a una. Ámbar si aún no. Verde el resto.
+→ Ollama solo ve títulos, consultoras y color, y redacta la pregunta al reclutador: ¿quién es el cliente final?
+
+Lo que NO hace: aplicar, enviar mensajes ni adivinar el cliente. Verde solo significa que no se parece a nada guardado.
+
+Mi decisión de ingeniero: el parecido propone, pero no decide. En mis pruebas, una oferta de otra ciudad con la misma plantilla puntuaba casi igual que la repetida (0,63 frente a 0,66). Por eso deciden los datos duros y tu registro.
+
+Te soy sincero: Teal, Huntr o una hoja de cálculo bien llevada ya ordenan tus candidaturas. Si usas uno, mira primero si te basta. Yo lo programé para entender cómo funciona por dentro. Y creo que el problema de fondo es otro: muchas ofertas ocultan el cliente.
+
+Ah, y anota siempre por quién aplicaste y cuándo. Te salva de una doble presentación.
+
+¿Te ha llegado la misma oferta por dos consultoras distintas? 👇
+
+#AgentesDeIA #Python #BusquedaDeEmpleo #ScikitLearn #Reclutamiento
