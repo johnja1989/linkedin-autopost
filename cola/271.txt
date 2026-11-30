@@ -1,22 +1,22 @@
-La IA te escribe la función en 20 segundos. Pasa los tests. Y lleva un subprocess con shell=True y tu ruta pegada dentro.
+La IA te escribe la función en 20 segundos. Pasa los tests. Y lleva un shell=True con tu ruta pegada dentro.
 
-A mí me pasó con un script de exportación por SFTP: acepté la sugerencia, los tests en verde, y fue un compañero en la revisión quien vio que el nombre del archivo llegaba de un parámetro. Nadie lo había mirado. Ni yo.
+A mí me pasó con un script de exportación por SFTP: tests en verde, y fue un compañero en la revisión quien vio que el nombre del archivo llegaba de un parámetro. Ni yo lo había mirado.
 
 Así que el agente #271 en Python con Bandit y Ollama revisa el código antes de cada commit:
-→ Un hook pre-commit de git pasa a Bandit solo los .py que vas a confirmar (git diff --cached).
-→ Bandit analiza el código sin ejecutarlo y devuelve en JSON cada aviso con gravedad, confianza y CWE.
-→ Una regla pone rojo si la gravedad es alta y la confianza no es baja (shell=True, MD5 para seguridad…) y bloquea el commit.
-→ Ámbar con gravedad media o si hay avisos silenciados con # nosec. Gris si un archivo no se puede leer.
-→ Ollama solo ve el código del aviso (B602), la línea y el color, y te explica el riesgo en dos frases.
+→ Un hook pre-commit pasa a Bandit solo los .py que vas a confirmar.
+→ Bandit lo analiza sin ejecutarlo y devuelve en JSON cada aviso con gravedad y confianza.
+→ Una regla pone rojo con gravedad alta (shell=True, MD5 para seguridad…) y bloquea el commit.
+→ Ámbar con gravedad media o avisos silenciados con # nosec. Gris si no puede leer un archivo.
+→ Ollama solo ve el aviso (B602), la línea y el color, y te explica el riesgo en dos frases.
 
-Lo que NO hace: corregir tu código, ejecutarlo ni decirte que es seguro. Verde solo significa que Bandit no encontró sus patrones.
+Lo que NO hace: corregir tu código ni decirte que es seguro. Verde solo significa que Bandit no encontró sus patrones.
 
-Mi decisión de ingeniero: el modelo no decide si se bloquea, lo decide la gravedad que da Bandit. Y no ve tu código: el JSON trae las líneas en el campo "code" y el agente lo quita antes. El código puede llevar rutas, clientes o una clave olvidada.
+Mi decisión de ingeniero: el bloqueo lo decide la gravedad de Bandit, no el modelo. Y el modelo no ve tu código: el JSON trae las líneas en el campo "code" y el agente lo quita antes. Ahí puede haber rutas, clientes o una clave olvidada.
 
-Te soy sincero: Bandit ya trae su propio hook para pre-commit, Ruff tiene sus reglas S (vienen de Bandit) y Semgrep o CodeQL van bastante más lejos en el CI. Si usas uno, mira primero eso. Yo lo programé para entender cómo funciona por dentro. Creo que lo útil no es encontrar el shell=True, es que alguien te explique por qué importa justo antes de confirmar.
+Te soy sincero: Bandit ya tiene hook para pre-commit, Ruff trae sus reglas S y Semgrep o CodeQL van más lejos en el CI. Si usas uno, mira primero eso. Yo lo programé para entender cómo funciona por dentro. Creo que lo útil no es encontrar el shell=True, es entender por qué importa antes de confirmar.
 
-Ah, y no silencies un aviso con # nosec a secas: pon cuál (# nosec B602) y un comentario de por qué. En seis meses no te acordarás.
+Ah, y no silencies con # nosec a secas: pon cuál (# nosec B602) y por qué.
 
-¿Revisas lo que te sugiere la IA antes de confirmarlo, o te fías de los tests? 👇
+¿Revisas lo que te sugiere la IA o te fías de los tests? 👇
 
 #AgentesDeIA #Python #Bandit #Ciberseguridad #DevSecOps
