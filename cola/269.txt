@@ -1,0 +1,22 @@
+Ese índice que nadie usa se actualiza en cada INSERT. Y aun así da miedo quitarlo.
+
+Lo vi en un ERP: decenas de índices "por si acaso". Y uno que parecía muerto era justo el del informe de cierre.
+
+Así que el agente #269 en Python con pyodbc y Ollama busca los índices que no usa nadie:
+→ pyodbc lee en solo lectura sys.indexes y sys.dm_db_index_usage_stats: lecturas y escrituras de cada índice no agrupado.
+→ Deja fuera claves primarias, índices únicos y deshabilitados.
+→ Una regla: gris si SQL Server lleva menos de 35 días arrancado (los contadores se vacían al reiniciar), rojo con 0 lecturas y más de 10.000 escrituras, ámbar con 0 lecturas y menos, verde si se lee.
+→ Guarda propuesta.sql con ALTER INDEX ... DISABLE comentado, nunca DROP.
+→ Ollama solo ve tabla, índice, color y cifras y redacta la nota al DBA.
+
+Lo que NO hace: ejecutar nada en la base ni ver una sola fila de datos.
+
+Mi decisión de ingeniero: deshabilitar antes que borrar, porque la definición se queda y un REBUILD lo recupera. Decide una regla con cifras, no el modelo. Y si lees en réplicas, revisa cada una: los contadores son de cada instancia.
+
+Te soy sincero: sp_BlitzIndex, del First Responder Kit de Brent Ozar, ya marca los índices sin uso (gratis). Si usas SQL Server, mira primero eso. Yo lo programé para entender cómo funciona por dentro. Creo que un índice se crea en cinco minutos y se quita con miedo durante años.
+
+Ah, y antes de deshabilitar uno, busca su nombre en el código: un WITH (INDEX(...)) falla si ya no está disponible.
+
+¿Cuántos índices "por si acaso" tiene tu base de datos? 👇
+
+#AgentesDeIA #SQLServer #Python #Ollama #BasesDeDatos
