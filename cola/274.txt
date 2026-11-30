@@ -1,0 +1,22 @@
+Le pides a tu clasificador local que diga cuánto de seguro está. Dice 95 %. En los que acierta y en los que falla.
+
+Me pasó con un clasificador de correos de proveedores: el porcentaje que escribía el modelo no separaba nada. Dejé de preguntárselo y empecé a medirlo.
+
+Así que el agente #274 en Python y Ollama mide si la seguridad de tu clasificador significa algo:
+→ Lee casos.csv: el texto y la categoría puesta por una persona.
+→ Ollama responde solo el número de la categoría, con logprobs=True.
+→ La confianza es exp(logprob) del token de la respuesta, no lo que el modelo dice.
+→ scikit-learn (calibration_curve) compara confianza y acierto por tramos.
+→ Una regla busca en la mitad de los casos el umbral más bajo con un 95 % de aciertos y lo comprueba en la otra mitad. Si no aguanta: gris, no hay umbral fiable.
+
+Lo que NO hace: cambiar el prompt, reentrenar ni clasificar en producción. Solo te dice desde dónde fiarte.
+
+Mi decisión de ingeniero: el umbral lo decide una regla con datos etiquetados, no el modelo. Lo que quede por debajo lo revisa una persona. Y los textos no salen de tu equipo.
+
+Te soy sincero: scikit-learn y librerías como netcal ya calculan la calibración. Si usas una, mira primero ahí. Yo lo programé para entender cómo funciona por dentro, y creo que es la forma más honesta de decidir qué se automatiza y qué no.
+
+Ah, y numera las categorías: un número suele ser un solo token, así el primer logprob es la confianza de toda la respuesta.
+
+¿Con qué porcentaje de acierto dejarías que un clasificador decidiera solo, sin que nadie lo revise? 👇
+
+#AgentesDeIA #LLM #Ollama #Python #EvaluacionLLM
