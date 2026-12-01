@@ -1,0 +1,22 @@
+El fichero del proveedor tenía 250 bytes por línea. Un lunes llegó una de 251 y todo lo de detrás se movió una posición.
+
+La culpable fue una Ñ. Me pasó con un sistema heredado: el proveedor pasó a UTF-8 y la Ñ empezó a ocupar dos bytes. En el editor, todo alineado.
+
+Así que el agente #277 en Python revisa ficheros de ancho fijo antes de cargarlos en el ERP:
+→ Lee en bytes, no en texto, y corta cada campo según un layout.csv.
+→ Rojo si una línea no mide lo que debe, si el tipo de registro no existe o si un numérico trae algo que no sea 0-9.
+→ Suma importes con Decimal y cuadra importes y líneas con el registro de totales.
+→ Ámbar con obligatorios en blanco; gris si llega vacío. Verde solo significa que cumple el layout.
+→ Ollama en local recibe línea, campo y regla, nunca los valores, y redacta la nota al proveedor.
+
+Lo que NO hace: no corrige el fichero ni carga nada. Con un rojo, no pasa.
+
+Mi decisión de ingeniero: el layout manda, no el modelo. Corto por bytes, como el sistema que lo recibe: pandas.read_fwf cuenta caracteres y lo habría leído "bien". Y la IA no ve nombres, cuentas ni importes.
+
+Te soy sincero: SSIS, Talend o el importador de tu ERP ya leen ficheros de ancho fijo. Si usas uno, mira primero si avisa de una línea con longitud mala o corta sin protestar. Yo lo programé para entender cómo funciona por dentro, y creo que el cuadre de totales es lo que más caza.
+
+Ah, y valida los números con 0-9, no con isdigit(): para Python, "²" también es un dígito.
+
+¿Cuántos ficheros de ancho fijo siguen moviendo datos en tu empresa? 👇
+
+#AgentesDeIA #Integracion #Python #Ollama #ERP #SistemasLegados
