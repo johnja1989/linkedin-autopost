@@ -1,0 +1,22 @@
+El contrato de renting se renovó solo por otro año. Nadie olvidó la fecha de fin: olvidamos el preaviso.
+
+Me pasó en una empresa donde llevaba sistemas: el vencimiento estaba en el calendario, pero la cláusula pedía dos meses de antelación. Cuando saltó el aviso, ya no llegábamos.
+
+Así que el agente #276 en Python vigila los contratos que se renuevan solos:
+→ pypdf saca el texto de cada PDF; si casi no hay, gris (¿escaneado?).
+→ Ollama en local devuelve un JSON con esquema Pydantic: fin, prórroga, preaviso y la frase literal de cada dato.
+→ Una regla comprueba que esas frases están en el PDF y que el año sale de la cita. Si no, gris.
+→ Python corre las prórrogas pasadas y resta el preaviso con relativedelta: esa es la fecha límite.
+→ Rojo si quedan menos de 30 días o ya no llegas; ámbar, menos de 90. Si dice "días hábiles", gris: los cuenta una persona.
+
+Lo que NO hace: no envía la carta de baja ni interpreta penalizaciones.
+
+Mi decisión de ingeniero: el modelo solo lee y copia. Las fechas las calcula el código: 31 de marzo menos un mes es 28 de febrero, y eso no lo decide un LLM. Y los PDFs, con precios, no salen del equipo.
+
+Te soy sincero: Juro o Ironclad ya extraen fechas clave y avisan de renovaciones. Si usas una, mira primero si te avisa por el preaviso o solo por el vencimiento. Yo lo programé para entender cómo funciona por dentro, y creo que la cita literal es lo que más vale aquí.
+
+Ah, y en el calendario apunta la fecha límite del preaviso, no la de fin. Es la única que importa.
+
+¿Cuántos contratos de tu empresa se renuevan solos sin que nadie lo decida? 👇
+
+#AgentesDeIA #Automatizacion #Python #Ollama #Contratos #IA
