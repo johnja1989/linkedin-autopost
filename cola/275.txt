@@ -1,0 +1,24 @@
+Tu firewall dice que el 5432 está cerrado. Docker no le ha pedido permiso.
+
+En Linux, cuando publicas un puerto con Docker, el tráfico va por sus propias reglas y no pasa por las de ufw. Lo avisa la propia documentación de Docker.
+
+Me pasó con un Postgres de pruebas en un VPS: ufw activo, todo denegado por defecto… y "5432:5432" en el docker-compose.yml. Abierto a Internet, y lo vi de casualidad.
+
+Así que el agente #275 en Python revisa tu docker-compose.yml antes de desplegar:
+→ Lee con PyYAML la salida de docker compose config (variables e include ya resueltos).
+→ Marca cada puerto publicado sin IP o con 0.0.0.0: abierto a todas las interfaces.
+→ Una regla pone rojo con privileged, network_mode: host, docker.sock montado o una base de datos abierta a todas.
+→ Ámbar con otros puertos abiertos o imágenes sin versión fija; gris si docker compose config falla. Verde solo significa que no encontró esos patrones.
+→ Ollama recibe servicio, hallazgo y color, y escribe la nota para el PR.
+
+Lo que NO hace: no toca el servidor, no cambia el YAML ni arranca contenedores.
+
+Mi decisión de ingeniero: el modelo no ve el compose. Ahí suele haber contraseñas en environment, y para decidir el color no hacen falta. El rojo lo pone una regla, no el modelo.
+
+Te soy sincero: compose-lint y KICS ya revisan estos riesgos en docker-compose. Si usas una, mira primero sus reglas de puertos y privilegios. Yo lo programé para entender cómo funciona por dentro, y creo que la regla del 0.0.0.0 es la que más sustos evita.
+
+Ah, y si el puerto solo lo usa tu máquina, escribe 127.0.0.1:5432:5432. Son diez caracteres.
+
+¿Cuántos puertos tienes abiertos a todas las interfaces sin saberlo? 👇
+
+#AgentesDeIA #Docker #DevOps #Ciberseguridad #Python #IA
